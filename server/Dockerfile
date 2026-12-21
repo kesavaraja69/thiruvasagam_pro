@@ -1,6 +1,9 @@
 # Use lightweight nginx alpine image
 FROM nginx:alpine
 
+# wget is used by the container healthcheck
+RUN apk add --no-cache wget
+
 # Copy custom nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
